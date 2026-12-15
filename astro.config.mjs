@@ -6,8 +6,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      // These routes only redirect visitors to another page.
-      filter: (page) => !['/login/', '/activities/demetra/'].includes(new URL(page).pathname),
+      // Pages that only redirect, or that sit behind a password.
+      filter: (page) => !['/login/', '/activities/demetra/', '/activities/roboveg/'].includes(new URL(page).pathname),
     }),
   ],
   redirects: {

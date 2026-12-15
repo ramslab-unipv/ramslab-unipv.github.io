@@ -71,12 +71,15 @@ interface Props {
   credits?: string;
   prevActivity?: { label: string; href: string };
   nextActivity?: { label: string; href: string };
+  // SHA-256 (hex) of a password asked before showing the page. A simple gate for casual
+  // visitors, not real protection: the content is still in the page and in the repository.
+  passwordHash?: string;
 }
 
 const {
   title, accentColor, activity, cover, vision, intro = [], chapters, description,
   publications = [], funding, fundingLogos, team = [], teamLabel = 'Team', transfer, schedule = [], outreach = [],
-  contacts = [], credits, prevActivity, nextActivity,
+  contacts = [], credits, prevActivity, nextActivity, passwordHash,
 } = Astro.props;
 const fundingParagraphs = funding ? [funding].flat() : [];
 
@@ -103,8 +106,48 @@ const modelAttrs = (src: string, o: ModelOptions = {}, light = true) => ({
 });
 ---
 
-<BaseLayout title={`${title} — RAMSLAB`}>
+<BaseLayout title={`${title} — RAMSLAB`} noindex={!!passwordHash}>
   <link rel="stylesheet" href={withBase('/scrollcraft/scrollcraft.css')} />
+  {passwordHash && (
+    <script is:inline define:vars={{ passwordHash }}>
+      if (sessionStorage.getItem('pd-unlocked:' + location.pathname) !== passwordHash) document.documentElement.classList.add('pd-locked');
+    </script>
+  )}
+  {passwordHash && (
+    <form class="pd-gate" data-hash={passwordHash}>
+      <p class="pd-gate-title">This page is password protected</p>
+      <label class="pd-gate-field">
+        <span>Password</span>
+        <input type="password" autocomplete="current-password" required />
+      </label>
+      <button type="submit">Enter</button>
+      <p class="pd-gate-error" hidden>Wrong password.</p>
+      <a class="pd-gate-back" href={withBase('/activities/')}>Back to Activities</a>
+    </form>
+  )}
+  {passwordHash && (
+    <script is:inline>
+      (() => {
+        const gate = document.querySelector('.pd-gate');
+        if (!gate) return;
+        gate.querySelector('input')?.focus();
+        gate.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const value = gate.querySelector('input').value;
+          const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+          const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+          if (hex === gate.dataset.hash) {
+            sessionStorage.setItem('pd-unlocked:' + location.pathname, hex);
+            document.documentElement.classList.remove('pd-locked');
+            window.scrollTo(0, 0);
+            window.dispatchEvent(new Event('resize'));
+          } else {
+            gate.querySelector('.pd-gate-error').hidden = false;
+          }
+        });
+      })();
+    </script>
+  )}
   <div class="pd" style="--accent: #B2284B;">
     <Header />
     <span data-sc-progress></span>
@@ -546,5 +589,21 @@ const modelAttrs = (src: string, o: ModelOptions = {}, light = true) => ({
       .pd-card-logos + .pd-card-footer { margin-top: 20px; }
       .pd-card-logos img { height: 34px; }
     }
+
+    /* password gate (passwordHash) */
+    .pd-gate { display: none; }
+    html.pd-locked body { overflow: hidden; }
+    html.pd-locked .pd { visibility: hidden; }
+    html.pd-locked .pd-gate {
+      display: flex; position: fixed; inset: 0; z-index: 10000; background: #fff;
+      flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      padding: 24px; font-family: var(--font-sans); color: var(--text, #111);
+    }
+    .pd-gate-title { font-size: 1.4rem; font-weight: 500; margin: 0; text-align: center; }
+    .pd-gate-field { display: flex; flex-direction: column; gap: 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #666; }
+    .pd-gate-field input { width: min(280px, 80vw); padding: 10px 12px; font: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: #111; border: 1px solid #ccc; border-radius: 4px; }
+    .pd-gate button { padding: 10px 28px; font: inherit; font-size: .9rem; color: #fff; background: #B2284B; border: 0; border-radius: 4px; cursor: pointer; }
+    .pd-gate-error { margin: 0; color: #B2284B; font-size: .9rem; }
+    .pd-gate-back { font-size: .85rem; color: #666; }
   </style>
 </BaseLayout>

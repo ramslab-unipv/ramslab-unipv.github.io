@@ -5,6 +5,7 @@ year: 2026
 status: "ongoing"
 tags: ["smart agriculture", "virtual-reality", "human-in-the-loop"]
 featured: true
+draft: true
 cover: "/images/projects/Roboveg_cover.jpeg"
 coverFit: "cover"
 ---
