@@ -1,0 +1,71 @@
+---
+import ProjectStoryLayout from '../../components/ProjectStoryLayout.astro';
+---
+
+<ProjectStoryLayout
+  title="Immersive Agricultural Machine Simulator for Operator Safety"
+  accentColor="#b2284b"
+  activity="roboveg"
+  cover={{ video: '/videos/scroll/roboveg-trays.mp4', poster: '/videos/scroll/roboveg-trays-poster.jpg', alt: 'First-person view in virtual reality: the operator picks up a tray of seedlings and places it in the machine.' }}
+  vision="Testing a new agricultural machine, and the safety of the people who will work on it, before the machine is even built."
+  intro={[
+    "The work is part of ROBOVEG, a project to develop an advanced agri-robotic technology platform that automates vegetable growing with high efficiency and environmental sustainability.",
+    "Within it, the University of Pavia develops the immersive simulation platform: a place to commission new agricultural machines virtually and to study the safety of the people who work on them.",
+  ]}
+  chapters={[
+    {
+      kind: 'part',
+      label: 'The simulator',
+      lead: "Two subsystems: the dynamics of the vehicle and the interaction between operator and machine.",
+      text: "The operator stands on a robotic platform that reproduces the motion of the machine's chassis, with accelerations comparable to those of the real vehicle, and works inside virtual reality.",
+    },
+    {
+      kind: 'media',
+      label: 'The machine in its field',
+      text: "The transplanter is placed in a realistic immersive setting, built with HDRI lighting and consistent materials. The simulator reproduces the movements and the mechanics of the real machine, and the seedlings are planted at distances consistent with its deposition mechanisms.",
+      media: [
+        { video: '/videos/scroll/roboveg-field.mp4', poster: '/videos/scroll/roboveg-field-poster.jpg', alt: 'The virtual transplanter crossing the field.', ratio: 1208 / 680 },
+        { video: '/videos/scroll/roboveg-modules.mp4', poster: '/videos/scroll/roboveg-modules-poster.jpg', alt: 'The planting modules of the virtual transplanter at work.', ratio: 1280 / 720 },
+        { video: '/videos/scroll/roboveg-planting.mp4', poster: '/videos/scroll/roboveg-planting-poster.jpg', alt: 'View from the machine: seedlings planted in rows behind it.', ratio: 1280 / 720 },
+      ],
+    },
+    {
+      kind: 'media',
+      label: 'The operator on board',
+      text: "On board, the operator can carry out actions similar to those of real work: moving around the work area and handling the trays and the components of the machine, also through haptic and movement interfaces.",
+      media: [
+        { video: '/videos/scroll/roboveg-trays.mp4', poster: '/videos/scroll/roboveg-trays-poster.jpg', alt: 'First-person view in virtual reality: picking up a tray of seedlings and loading it into the machine.', ratio: 1280 / 720 },
+      ],
+    },
+    {
+      kind: 'part',
+      label: 'Safety by design',
+      lead: "What the simulator observes becomes the design of a safer machine.",
+      text: "While the operator works, the simulator observes how they move and where they look, measuring ergonomics, attention, cognitive load and signs of fatigue and stress.",
+    },
+    {
+      kind: 'media',
+      label: 'From observation to protocols',
+      text: "These data are used to define safety protocols that take into account the operator's physical and emotional stress, to design the layout of the controls, to study visual ergonomics while the trays are loaded, and to find the phases of distraction or high load where visual alerts or physical barriers on the frame are needed.",
+    },
+    {
+      kind: 'statement',
+      lead: "Fewer physical prototypes, safer training.",
+      text: "Machine makers can assess a new machine without building physical prototypes, saving material, energy and emissions. Those who use the machines can train their drivers virtually, with lower costs and emissions and greater safety for new hires.",
+    },
+  ]}
+  description={"ROBOVEG develops an agri-robotic platform to automate vegetable growing. Within it, RAMSLAB builds an immersive simulator in which an operator works on board a virtual transplanter: a robotic platform and a multidirectional treadmill reproduce the motion of the machine, virtual reality and haptic interfaces reproduce the work.\n\nWhile the operator works, the simulator measures posture, gaze, cognitive load and fatigue. These measures become safety protocols and design choices, made before the machine exists: safety by design."}
+  contacts={[
+    { name: 'Marco Carnevale', email: 'marco.carnevale@unipv.it' },
+  ]}
+  fundingLogos={[
+    { image: '/images/projects/lidia/funding-eu.png', alt: 'Co-funded by the European Union' },
+    { image: '/images/projects/lidia/funding-italy.png', alt: 'Italian Republic' },
+    { image: '/images/projects/lidia/funding-lombardia.png', alt: 'Regione Lombardia' },
+  ]}
+  funding={[
+    'The project is co-funded by the European Union under the Regional Programme ERDF (PR FESR) 2021–2027 of Regione Lombardia, Axis 1, Specific Objective 1.1, Action 1.1.3, call "Collabora & Innova" (project ID 6022319). Total project value: €5,387,459.28.',
+  ]}
+  prevActivity={{ label: 'LIDIA', href: '/activities/lidia/' }}
+  nextActivity={{ label: 'DYNAMICA', href: '/activities/dynamica/' }}
+/>

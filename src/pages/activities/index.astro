@@ -9,6 +9,7 @@ import { entrySlug } from '../../lib/entries';
 const getActivityHref = (activityId: string) => {
   const slug = entrySlug(activityId);
   if (slug === 'lidia') return withBase('/activities/lidia/');
+  if (slug === 'roboveg') return withBase('/activities/roboveg/');
   if (slug === 'dynamica') return withBase('/activities/dynamica/');
   if (slug === 'air-flow-dynamic') return withBase('/activities/air-flow-dynamic/');
   if (slug === 'robotic-liquid-handling') return withBase('/activities/robotic-liquid-handling/');
