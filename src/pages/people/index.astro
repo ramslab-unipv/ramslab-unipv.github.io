@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import { withBase } from '../../lib/assets';
 import { entrySlug } from '../../lib/entries';
 
-const hiddenPeople = new Set(['federico-insero', 'jose-alfonso-farias-fuentes']);
+const hiddenPeople = new Set(['federico-insero', 'jose-alfonso-farias-fuentes', 'giuseppe-mangano']);
 const people = (await getCollection('people'))
   .filter((person) => !hiddenPeople.has(entrySlug(person.id)))
   .sort((a, b) => a.data.order - b.data.order);
