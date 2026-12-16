@@ -24,7 +24,7 @@ const activities = (await getCollection('activities', ({ data }) => !data.draft)
   return (b.data.year ?? 0) - (a.data.year ?? 0);
 });
 const featuredProjects = activities.slice(0, 12);
-const hiddenPeople = new Set(['federico-insero', 'jose-alfonso-farias-fuentes']);
+const hiddenPeople = new Set(['federico-insero', 'jose-alfonso-farias-fuentes', 'giuseppe-mangano']);
 const allPeople = (await getCollection('people'))
   .filter((person) => !hiddenPeople.has(entrySlug(person.id)))
   .sort((a, b) => a.data.order - b.data.order);
