@@ -6,7 +6,6 @@ import ProjectStoryLayout from '../../components/ProjectStoryLayout.astro';
   title="Immersive Agricultural Machine Simulator for Operator Safety"
   accentColor="#b2284b"
   activity="roboveg"
-  passwordHash="a55158fd727fc6d46044b461dca690d42e3d879ad753786a27ff5e8cf689e7dc"
   cover={{ video: '/videos/scroll/roboveg-trays.mp4', poster: '/videos/scroll/roboveg-trays-poster.jpg', alt: 'First-person view in virtual reality: the operator picks up a tray of seedlings and places it in the machine.' }}
   vision="Testing a new agricultural machine, and the safety of the people who will work on it, before the machine is even built."
   intro={[
@@ -56,6 +55,9 @@ import ProjectStoryLayout from '../../components/ProjectStoryLayout.astro';
     },
   ]}
   description={"ROBOVEG develops an agri-robotic platform to automate vegetable growing. Within it, RAMSLAB builds an immersive simulator in which an operator works on board a virtual transplanter: a robotic platform and a multidirectional treadmill reproduce the motion of the machine, virtual reality and haptic interfaces reproduce the work.\n\nWhile the operator works, the simulator measures posture, gaze, cognitive load and fatigue. These measures become safety protocols and design choices, made before the machine exists: safety by design."}
+  collaborators={[
+    { name: 'Ferrari Growtech', logo: '/images/projects/roboveg/ferrari-growtech.png' },
+  ]}
   contacts={[
     { name: 'Marco Carnevale', email: 'marco.carnevale@unipv.it' },
   ]}
