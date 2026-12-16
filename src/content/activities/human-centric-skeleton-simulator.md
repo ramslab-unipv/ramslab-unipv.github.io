@@ -5,6 +5,6 @@ year: 2025
 status: "Ongoing"
 tags: ["simulation", "skeleton", "motion measurement"]
 featured: false
-cover: "/images/projects/Skeleton_Cover.jpeg"
+cover: "/images/projects/Skeleton_Cover_2.jpg"
 coverFit: "cover"
 ---

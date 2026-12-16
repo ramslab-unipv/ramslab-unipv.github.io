@@ -5,6 +5,6 @@ year: 2024
 status: "ONGOING"
 tags: ["medical robotics", "rehabilitation", "fit4medrob", "balance"]
 featured: true
-cover: "/images/projects/cad_sistema_schermo.png"
+cover: "/images/projects/Balance_Cover.jpg"
 coverFit: "cover"
 ---

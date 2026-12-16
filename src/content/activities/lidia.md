@@ -5,6 +5,6 @@ year: 2026
 status: "ongoing"
 tags: ["smart agriculture", "virtual-reality", "computer-vision"]
 featured: true
-cover: "/images/projects/Demetra_cover.jpeg"
+cover: "/images/projects/Lidia_Cover.jpg"
 coverFit: "cover"
 ---
