@@ -290,7 +290,7 @@ ol {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 148px;
+  width: 194px;
   flex-shrink: 0;
 }
 
@@ -299,7 +299,7 @@ ol {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 109px;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--line);
   background: #ffffff;
   overflow: hidden;

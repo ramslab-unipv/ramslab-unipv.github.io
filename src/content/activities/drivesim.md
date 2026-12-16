@@ -5,6 +5,6 @@ year: 2024
 status: "ONGOING"
 tags: ["simulation", "rehabilitation", "virtual reality", "haptics"]
 featured: true
-cover: "/images/projects/DriveSim_Card.jpeg"
+cover: "/images/projects/DriveSim_Cover_2.jpg"
 coverFit: "cover"
 ---
