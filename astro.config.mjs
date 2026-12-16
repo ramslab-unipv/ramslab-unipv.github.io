@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Pages that only redirect, or that sit behind a password.
-      filter: (page) => !['/login/', '/activities/demetra/', '/activities/roboveg/'].includes(new URL(page).pathname),
+      filter: (page) => !['/login/', '/activities/demetra/'].includes(new URL(page).pathname),
     }),
   ],
   redirects: {

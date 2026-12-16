@@ -27,7 +27,8 @@
  *   statements take only the room their text needs
  *   close     the original summary card, in the light tint of the project colour:
  *             description, transfer, schedule and outreach beside project facts,
- *             publications, team, contacts, funding, credits (only what exists),
+ *             collaborators (name + logo), publications, team, contacts, funding,
+ *             credits (only what exists),
  *             previous / next activity in its footer
  *
  * Chapter labels are small, upper case, in the project colour. Hovering an image or a video
@@ -62,6 +63,7 @@ interface Props {
   publications?: Publication[];
   funding?: string | string[];
   fundingLogos?: { image: string; alt: string }[];
+  collaborators?: { name: string; logo?: string; url?: string }[];
   team?: TeamMember[];
   teamLabel?: string;
   transfer?: string;
@@ -78,7 +80,7 @@ interface Props {
 
 const {
   title, accentColor, activity, cover, vision, intro = [], chapters, description,
-  publications = [], funding, fundingLogos, team = [], teamLabel = 'Team', transfer, schedule = [], outreach = [],
+  publications = [], funding, fundingLogos, collaborators = [], team = [], teamLabel = 'Team', transfer, schedule = [], outreach = [],
   contacts = [], credits, prevActivity, nextActivity, passwordHash,
 } = Astro.props;
 const fundingParagraphs = funding ? [funding].flat() : [];
@@ -284,6 +286,15 @@ const modelAttrs = (src: string, o: ModelOptions = {}, light = true) => ({
                     <h3 class="pd-card-label">Project</h3>
                     {period && <p class="pd-card-row">{period}</p>}
                     {areas.length > 0 && <p class="pd-card-row pd-cap">{areas.join(' · ')}</p>}
+                  </div>
+                )}
+                {collaborators.length > 0 && (
+                  <div class="pd-card-group">
+                    <h3 class="pd-card-label">In collaboration with</h3>
+                    <ul class="pd-card-collab">{collaborators.map((c) => {
+                      const body = c.logo ? <img src={b(c.logo)} alt={c.name} loading="lazy" /> : <strong>{c.name}</strong>;
+                      return <li>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{body}</a> : body}</li>;
+                    })}</ul>
                   </div>
                 )}
                 {publications.length > 0 && (
@@ -544,6 +555,8 @@ const modelAttrs = (src: string, o: ModelOptions = {}, light = true) => ({
     .pd-card-period { flex: none; color: #000; }
     .pd-card-logos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; margin-top: 60px; padding-top: 32px; border-top: 1px solid rgb(0 0 0 / 0.08); }
     .pd-card-logos + .pd-card-footer { margin-top: 32px; }
+    .pd-card-collab { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+    .pd-card-collab img { display: block; height: 56px; width: auto; max-width: 100%; }
     .pd-card-logos img { height: 48px; width: auto; max-width: 100%; }
     .pd-part { padding-top: clamp(5rem, 11vw, 9rem); padding-bottom: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
     .pd-part-name { margin: 0 0 1.25rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pd-green); }
