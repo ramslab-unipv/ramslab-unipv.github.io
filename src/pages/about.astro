@@ -37,6 +37,7 @@ const routes: Record<string, string> = {
   'dynamica': '/activities/dynamica/',
   'air-flow-dynamic': '/activities/air-flow-dynamic/',
   'robotic-liquid-handling': '/activities/robotic-liquid-handling/',
+  'composite-manufacturing': '/activities/composite-manufacturing/',
   'human-centric-skeleton-simulator': '/activities/human-centric-skeleton-simulator/',
   'ahbi': '/activities/ahbi/',
   'drivesim': '/activities/drivesim/',
@@ -59,7 +60,7 @@ const pick = (slugs: string[]) =>
         meta: [a!.data.year?.toString(), a!.data.status?.replace(/ongoing/i, 'ONGOING')].filter(Boolean).join(' · '),
       };
     });
-const hcrActivities = pick(['air-flow-dynamic', 'robotic-liquid-handling', 'dynamica', 'carbon-fiber', 'fiber-placement']);
+const hcrActivities = pick(['air-flow-dynamic', 'robotic-liquid-handling', 'dynamica', 'composite-manufacturing', 'carbon-fiber', 'fiber-placement']);
 const hitlActivities = pick(['human-centric-skeleton-simulator', '3d-human-poses-estimation', 'drivesim', 'balance-platform-simulator', 'lidia', 'ahbi']);
 
 /* ── Scenes: pillars share one timing scheme, all finished by 0.8 ── */
