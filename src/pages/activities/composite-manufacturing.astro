@@ -1,0 +1,60 @@
+---
+import ProjectStoryLayout from '../../components/ProjectStoryLayout.astro';
+import { getProjectPublications } from '../../lib/publications';
+
+const publications = await getProjectPublications('composite-manufacturing');
+---
+
+<ProjectStoryLayout
+  title={"Intelligent Composite Manufacturing"}
+  accentColor="#b2284b"
+  activity="composite-manufacturing"
+  cover={{
+    video: '/videos/scroll/composite-cover.mp4',
+    poster: '/videos/scroll/composite-cover-poster.jpg',
+    alt: 'Two cooperating robots: one moves the mandrel while the other deposits the fiber.',
+  }}
+  vision={"Composite manufacturing is no longer limited by machine kinematics. Planning, optimization, and control algorithms enable high-DoF robotic systems to manufacture complex composite structures through Robotic Filament Winding (RFW) and Automated Fiber Placement (AFP)."}
+  chapters={[
+    {
+      kind: 'media',
+      label: "Fiber deposition is more than a toolpath",
+      text: "Continuous fiber trajectories are generated automatically, directly on complex surfaces. In Robotic Filament Winding, steering and slippage are evaluated along the part, so that the resulting paths can actually be wound.",
+      media: [{ video: '/videos/scroll/composite-rfw-planning.mp4', poster: '/videos/scroll/composite-rfw-planning-poster.jpg', alt: 'Robotic Filament Winding: the fiber path generated on a curved tubular part.', ratio: 1500 / 800 }],
+    },
+    {
+      kind: 'media',
+      label: "Optimization-driven trajectory planning",
+      text: "Rather than programming robot motions manually, fiber deposition is formulated as a constrained optimization problem. Robotic constraints and manufacturing requirements are solved simultaneously to generate executable trajectories that maximize deposition quality while respecting process and kinematic limits.",
+      media: [{ video: '/videos/scroll/composite-optimization.mp4', poster: '/videos/scroll/composite-optimization-poster.jpg', alt: 'The tool path and the joint curves of the robots move from the initial guess to the optimized solution.', ratio: 1920 / 1080, chart: true }],
+    },
+    {
+      kind: 'media',
+      label: "High-degree-of-freedom robotics",
+      text: "Cooperative robotic systems provide the redundancy required to manufacture increasingly complex components. With one robot moving the mandrel while the other deposits the fiber, the available degrees of freedom are exploited to improve accessibility, avoid singularities, and satisfy process constraints throughout the deposition.",
+      media: [{ video: '/videos/scroll/composite-rfw-process.mp4', poster: '/videos/scroll/composite-rfw-process-poster.jpg', alt: 'Robotic Filament Winding: one robot moves the mandrel while the other deposits the fiber.', ratio: 1358 / 620 }],
+    },
+    {
+      kind: 'model',
+      label: "Geometry, material and robot kinematics",
+      text: "Continuous fiber deposition is governed by geometry, material behavior, and robot kinematics. Fiber orientation, steering limits, slippage, accessibility, and collision avoidance must all be satisfied simultaneously to guarantee manufacturable trajectories and high-quality composite parts.",
+      model: '/models/composite-head.glb', modelOptions: { size: 1.2, sizeMobile: 1.45 }, side: 'left',
+    },
+    {
+      kind: 'media',
+      label: "Steering fibers on complex surfaces",
+      text: "In Automated Fiber Placement, each tape must follow the surface without exceeding its steering limits. Taking these limits into account along the whole path allows the tape to be laid on curved geometries while preserving deposition quality.",
+      media: [{ video: '/videos/scroll/composite-afp-planning.mp4', poster: '/videos/scroll/composite-afp-planning-poster.jpg', alt: 'Automated Fiber Placement: tapes laid side by side on a curved surface.', ratio: 1160 / 584 }],
+    },
+    {
+      kind: 'media',
+      label: "Towards more flexible composite manufacturing",
+      text: "Future composite manufacturing demands flexible robotic systems capable of adapting to different geometries, manufacturing strategies, and process constraints. Optimization-based planning provides the foundation for scalable RFW and AFP applications beyond conventional dedicated machines.",
+      media: [{ video: '/videos/scroll/composite-afp-process.mp4', poster: '/videos/scroll/composite-afp-process-poster.jpg', alt: 'Automated Fiber Placement: a robot lays tapes on a curved surface.', ratio: 548 / 394 }],
+    },
+  ]}
+  description={"Composite manufacturing requires much more than accurate robot motion. Fiber steering, slippage, process constraints, and robot kinematics are strongly coupled, making trajectory generation a complex optimization problem. Our research develops algorithms for planning and controlling high-degree-of-freedom robotic systems performing Robotic Filament Winding (RFW) and Automated Fiber Placement (AFP). The proposed framework automatically generates manufacturable fiber trajectories on complex surfaces while considering deposition quality, steering limitations, collision avoidance, robot coordination, and kinematic feasibility. By combining process-aware planning with cooperative robotics, we enable flexible manufacturing strategies for next-generation composite structures."}
+  publications={publications}
+  prevActivity={{ label: 'Robotic Liquid Handling', href: '/activities/robotic-liquid-handling/' }}
+  nextActivity={{ label: 'Human-in-the-Loop Skeleton Simulator', href: '/activities/human-centric-skeleton-simulator/' }}
+/>

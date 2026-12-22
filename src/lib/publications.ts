@@ -49,6 +49,7 @@ export const projectNames: Record<string, string> = {
   'balance-platform-simulator': 'Balance Platform Simulator',
   'human-centric-skeleton-simulator': 'Human-in-the-Loop Skeleton Simulator',
   'robotic-liquid-handling': 'Robotic Liquid Handling',
+  'composite-manufacturing': 'Composite Manufacturing',
   'air-flow-dynamic': 'Airflow Dynamics',
   'dynamica': 'DYNAMICA',
   'ahbi': 'AHBI',
