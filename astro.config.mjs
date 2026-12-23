@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://ramslab-unipv.github.io',
+  site: 'https://ramslab.unipv.it',
   trailingSlash: 'always',
   integrations: [
     sitemap({
