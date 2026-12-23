@@ -16,7 +16,7 @@ const { person } = Astro.props;
 const { Content } = await render(person);
 ---
 
-<BaseLayout title={`${person.data.name} — RAMSLAB`}>
+<BaseLayout title={`${person.data.name} — RAMSLAB`} description={person.data.shortBio}>
   <Header />
   <main class="projects-page-main">
     <section class="projects-header-section">

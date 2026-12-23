@@ -37,7 +37,7 @@ const otherPeople = allPeople.slice(5).sort((a, b) => {
 const publications = (await getCollection('publications')).sort((a, b) => comparePublications(a.data, b.data)).slice(0, 4);
 ---
 
-<BaseLayout title={site.siteTitle}>
+<BaseLayout title={site.siteTitle} description="RAMSLAB (Research on Advanced Mechanical Systems) is a University of Pavia laboratory working on robotics, simulation and human-machine interaction.">
   <Header />
   <main id="main-content" class="projects-page-main home-main">
     <h1 class="sr-only">RAMSLAB — Research on Advanced Mechanical Systems</h1>
