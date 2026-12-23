@@ -31,7 +31,7 @@ const note = [activity.data.year ? String(activity.data.year) : '', activity.dat
     relatedPublications={relatedPublications} 
   />
 ) : (
-<BaseLayout title={`${activity.data.title} — RAMSLAB`}>
+<BaseLayout title={`${activity.data.title} — RAMSLAB`} description={activity.data.excerpt}>
   <div class="project-page-layout">
     <Header />
     <main>

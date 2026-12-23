@@ -108,7 +108,7 @@ const modelAttrs = (src: string, o: ModelOptions = {}, light = true) => ({
 });
 ---
 
-<BaseLayout title={`${title} — RAMSLAB`} noindex={!!passwordHash}>
+<BaseLayout title={`${title} — RAMSLAB`} description={entry?.data.excerpt ?? vision} image={cover.poster ?? cover.image} imageAlt={cover.alt} noindex={!!passwordHash}>
   <link rel="stylesheet" href={withBase('/scrollcraft/scrollcraft.css')} />
   {passwordHash && (
     <script is:inline define:vars={{ passwordHash }}>
