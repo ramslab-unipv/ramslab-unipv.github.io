@@ -813,6 +813,11 @@ ol {
   top: 8px;
 }
 
+/* The jump stops short of the sticky header, which would otherwise cover the title */
+#main-content {
+  scroll-margin-top: 112px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
