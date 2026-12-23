@@ -1,0 +1,160 @@
+---
+// Web Analytics Italia (Matomo, run by AgID). The tracking code stays inert (type="text/plain")
+// until the visitor accepts, so without consent nothing is requested and no cookie is set.
+---
+
+<section class="consent" id="analytics-consent" aria-label="Cookie settings" tabindex="-1" hidden>
+  <p>
+    With your consent, this site uses analytics cookies from
+    <a href="https://webanalytics.italia.it/privacy">Web Analytics Italia</a> to count visits in anonymous, aggregate form.
+    <a href="https://privacy.unipv.it/informativa-sul-trattamento-dati-del-sito-web-dellateneo/">Privacy Policy</a>
+  </p>
+  <div class="consent-actions">
+    <button type="button" data-consent="denied">Reject</button>
+    <button type="button" data-consent="granted">Accept</button>
+  </div>
+</section>
+
+<!-- Matomo -->
+<script is:inline type="text/plain" id="matomo-code">
+var _paq = window._paq = window._paq || [];
+/* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+_paq.push(['trackPageView']);
+_paq.push(['enableLinkTracking']);
+(function() {
+var u="https://ingestion.webanalytics.italia.it/";
+_paq.push(['setTrackerUrl', u+'matomo.php']);
+_paq.push(['setSiteId', '47791']);
+var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+})();
+</script>
+<!-- End Matomo Code -->
+
+<script>
+  type Choice = 'granted' | 'denied';
+
+  const KEY = 'ramslab-analytics-consent';
+  const MAX_AGE = 180 * 24 * 60 * 60 * 1000; // ask again after about six months
+
+  const banner = document.getElementById('analytics-consent')!;
+  let current = readChoice();
+  let started = false;
+
+  function readChoice(): Choice | null {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      const valid = saved && (saved.choice === 'granted' || saved.choice === 'denied');
+      return valid && Date.now() - saved.at < MAX_AGE ? saved.choice : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function startMatomo() {
+    if (started) return;
+    started = true;
+    const script = document.createElement('script');
+    script.textContent = document.getElementById('matomo-code')!.textContent;
+    document.head.append(script);
+  }
+
+  function deleteMatomoCookies() {
+    for (const cookie of document.cookie.split('; ')) {
+      const name = cookie.split('=')[0];
+      if (!name.startsWith('_pk_')) continue;
+      for (const domain of ['', `; domain=${location.hostname}`]) {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+      }
+    }
+  }
+
+  banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((button) => {
+    button.addEventListener('click', () => {
+      current = button.dataset.consent as Choice;
+      try { localStorage.setItem(KEY, JSON.stringify({ choice: current, at: Date.now() })); } catch {}
+      banner.hidden = true;
+
+      if (current === 'granted') {
+        startMatomo();
+      } else {
+        deleteMatomoCookies();
+        // Matomo cannot be unloaded once running: a fresh page starts without it
+        if (started) location.reload();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-consent-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      banner.hidden = false;
+      banner.focus();
+    });
+  });
+
+  if (current === 'granted') startMatomo();
+  else if (current === null) {
+    deleteMatomoCookies(); // consent expired
+    banner.hidden = false;
+  }
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    z-index: 9000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--text);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 150%;
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent p {
+    flex: 1 1 320px;
+  }
+
+  .consent a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .consent-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .consent button {
+    min-width: 88px;
+    min-height: 40px;
+    padding: 0 16px;
+    background: var(--text);
+    border: 0;
+    color: var(--bg);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .consent button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+</style>
