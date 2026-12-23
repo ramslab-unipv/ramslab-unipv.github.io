@@ -1,14 +1,13 @@
 ---
-import { withBase } from '../lib/assets';
-
 // Web Analytics Italia (Matomo, run by AgID). The tracking code stays inert (type="text/plain")
 // until the visitor accepts, so without consent nothing is requested and no cookie is set.
 ---
 
 <section class="consent" id="analytics-consent" aria-label="Cookie settings" tabindex="-1" hidden>
   <p>
-    With your consent, this site uses analytics cookies from Web Analytics Italia to count visits in anonymous, aggregate form.
-    <a href={withBase('/privacy/')}>Privacy &amp; Cookie Policy</a>
+    With your consent, this site uses analytics cookies from
+    <a href="https://webanalytics.italia.it/privacy">Web Analytics Italia</a> to count visits in anonymous, aggregate form.
+    <a href="https://privacy.unipv.it/informativa-sul-trattamento-dati-del-sito-web-dellateneo/">Privacy Policy</a>
   </p>
   <div class="consent-actions">
     <button type="button" data-consent="denied">Reject</button>
