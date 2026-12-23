@@ -771,12 +771,19 @@ ol {
   color: rgba(255, 255, 255, 0.78);
 }
 
-.site-footer-legal a {
+.site-footer-legal a,
+.site-footer-legal button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
   color: #ffffff;
   text-decoration: none;
 }
 
-.site-footer-legal a:hover {
+.site-footer-legal a:hover,
+.site-footer-legal button:hover {
   color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 0.2em;
